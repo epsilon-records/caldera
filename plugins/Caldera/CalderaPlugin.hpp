@@ -1,5 +1,5 @@
 // Caldera — DPF plugin wrapper: parameters, programs, MIDI (notes, controllers, learn), host transport,
-// latency (HQ), external sidechain, and direct access for the UI (live modulation). License: MITNC-1.0.
+// latency (HQ), external sidechain, and direct access for the UI (live modulation). License: MIT.
 #pragma once
 #include "DistrhoPlugin.hpp"
 #include "ParamDefs.hpp"
@@ -30,7 +30,7 @@ protected:
     }
     const char* getMaker() const override { return "Epsilon Audio"; }
     const char* getHomePage() const override { return "https://epsilonrecords.com"; }
-    const char* getLicense() const override { return "LicenseRef-MITNC-1.0"; }
+    const char* getLicense() const override { return "MIT"; }
     uint32_t getVersion() const override { return d_version(3, 1, 0); }
 
     void initAudioPort(bool input, uint32_t index, AudioPort& port) override {

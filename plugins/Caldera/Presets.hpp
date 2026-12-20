@@ -1,4 +1,4 @@
-// Factory presets (each lists only what it changes from the engine defaults). License: MITNC-1.0.
+// Factory presets (each lists only what it changes from the engine defaults). License: MIT.
 #pragma once
 #include "CalderaEngine.hpp"
 #include <algorithm>

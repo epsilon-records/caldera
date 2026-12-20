@@ -1,4 +1,4 @@
-// Caldera — plugin entry point. License: MITNC-1.0.
+// Caldera — plugin entry point. License: MIT.
 #include "CalderaPlugin.hpp"
 
 START_NAMESPACE_DISTRHO
