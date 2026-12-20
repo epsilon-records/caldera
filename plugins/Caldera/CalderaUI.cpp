@@ -1,4 +1,4 @@
-// Caldera — custom vector UI (DPF/NanoVG). Original design. License: MIT.
+// Caldera — custom vector UI (DPF/NanoVG). Original design. License: MITNC-1.0.
 #include "DistrhoUI.hpp"
 #include "CalderaPlugin.hpp"
 #include "UserPresets.hpp"

@@ -6,7 +6,7 @@
 // state-variable filters (Zavalishin) with per-style nonlinearities, Butterworth stage damping, SVF
 // mixing for bell/shelf/notch/all-pass responses, one-pole TPT sections for 6 dB/oct, halfband oversampling.
 // No third-party product code, assets or disassembly were used.
-// License: MIT (see LICENSE).
+// License: MITNC-1.0 (see LICENSE).
 
 #pragma once
 #include "common/Halfband.hpp"
