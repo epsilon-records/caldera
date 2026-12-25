@@ -460,6 +460,9 @@ public:
     // effective (modulated) value of a parameter
     float eff(uint32_t q) const { const int d = destForParam(q); return (d > 0 && d < kDstSlotFirst && modOff[d] != 0.f) ? valueOf(q, normOf(q, p[q]) + modOff[d]) : p[q]; }
 
+    // a NaN or infinite sample would stay in the filters, delays and followers for good, so a bad sample becomes silence
+    static inline float cleanIn(float x) { return std::fabs(x) < 1e6f ? x : 0.f; }
+
     void process(const float* inL, const float* inR, float* outL, float* outR, uint32_t n) { process(inL, inR, nullptr, nullptr, outL, outR, n); }
     void process(const float* inL, const float* inR, const float* scL, const float* scR, float* outL, float* outR, uint32_t n) {
         eg.set(p[kEgAttack], p[kEgDecay], p[kEgSustain], p[kEgRelease]);
@@ -495,7 +498,7 @@ public:
 
         for (uint32_t i = 0; i < n; ++i) {
             if (--ctl <= 0) { ctl = kCtl; control(); }
-            const float xl = inL[i], xr = inR[i];
+            const float xl = cleanIn(inL[i]), xr = cleanIn(inR[i]);
 
             // smoothed controls
             for (int f = 0; f < kNumFilters; ++f) {
@@ -516,7 +519,7 @@ public:
                 if (!eg.gated() && level > thr) eg.gate(true);
                 else if (eg.gated() && level < thr * 0.7f) eg.gate(false);
             }
-            mods.follow(a, (scL && scR) ? std::max(std::fabs(scL[i]), std::fabs(scR[i])) : 0.f);
+            mods.follow(a, (scL && scR) ? std::max(std::fabs(cleanIn(scL[i])), std::fabs(cleanIn(scR[i]))) : 0.f);
 
             // classic modulation sources
             float src[kNumClassicSources];
